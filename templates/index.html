@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diabetes Prediction App</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">Tugas Komputasi Awan - Danny</a>
+            <div class="collapse navbar-collapse">
+                <ul class="navbar-nav ms-auto" id="pills-tab" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="pills-home-tab" data-bs-toggle="pill"
+                            data-bs-target="#pills-home" type="button" role="tab">1. Home</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="pills-predict-tab" data-bs-toggle="pill"
+                            data-bs-target="#pills-predict" type="button" role="tab">2. Prediksi</button>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/dash/" target="_blank">3. Dashboard</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="tab-content" id="pills-tabContent">
+
+            <div class="tab-pane fade show active" id="pills-home" role="tabpanel">
+                <div class="p-5 bg-white rounded shadow-sm border text-center">
+                    <h1 class="display-5 fw-bold text-primary mb-3">Selamat Datang di Web Prediksi Diabetes</h1>
+                    <p class="fs-5 text-muted mb-4">Aplikasi layanan Web Server ini dibuat menggunakan Python Flask,
+                        Gunicorn, dan Nginx. Masukkan data medis pasien untuk melihat probabilitas penyakit diabetes
+                        menggunakan model Machine Learning.</p>
+                    <button class="btn btn-primary btn-lg px-4"
+                        onclick="document.getElementById('pills-predict-tab').click()">Mulai Prediksi Sekarang</button>
+                </div>
+            </div>
+
+            <div class="tab-pane fade" id="pills-predict" role="tabpanel">
+                <div class="card shadow-sm border-0">
+                    <div class="card-header bg-primary text-white text-center py-3">
+                        <h4 class="mb-0">Form Input Prediksi Diabetes</h4>
+                    </div>
+                    <div class="card-body p-4">
+
+                        {% if prediction %}
+                        <div class="alert alert-success fs-4 text-center fw-bold shadow-sm">
+                            Hasil prediksi: {{ prediction }}
+                        </div>
+                        <script>
+                            document.addEventListener("DOMContentLoaded", function () {
+                                document.getElementById('pills-predict-tab').click();
+                            });
+                        </script>
+                        {% endif %}
+
+                        <form action="/predict" method="post">
+                            <div class="mb-4">
+                                <label class="form-label fw-bold">Model Algoritma (Pilih Model):</label>
+                                <select class="form-select" name="model">
+                                    {% for name in model_names %}
+                                    <option value="{{ name }}">{{ name }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label">Pregnancies (Kehamilan)</label>
+                                    <input type="number" class="form-control" name="pregnancies" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Glucose (Glukosa)</label>
+                                    <input type="number" class="form-control" name="glucose" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Blood Pressure (Tekanan Darah)</label>
+                                    <input type="number" class="form-control" name="blood_pressure" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Skin Thickness (Ketebalan Kulit)</label>
+                                    <input type="number" class="form-control" name="skin_thickness" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Insulin</label>
+                                    <input type="number" class="form-control" name="insulin" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">BMI (Body Mass Index)</label>
+                                    <input type="number" step="any" class="form-control" name="bmi" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Diabetes Pedigree Function</label>
+                                    <input type="number" step="any" class="form-control" name="diabetes_pedigree"
+                                        required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Age (Usia)</label>
+                                    <input type="number" class="form-control" name="age" required>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-lg w-100 mt-4">Predict</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
